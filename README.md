@@ -1,4 +1,4 @@
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0e71d534-9c9a-430f-886c-b51cf81e2875" /># 🤖 AI Smart Object Detection System
+🤖 AI Smart Object Detection System
 
 ## 👋 About This Project
 
