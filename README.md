@@ -1,4 +1,4 @@
-# 🤖 AI Smart Object Detection System
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/0e71d534-9c9a-430f-886c-b51cf81e2875" /># 🤖 AI Smart Object Detection System
 
 ## 👋 About This Project
 
@@ -30,12 +30,17 @@ The application runs directly in the browser without requiring additional softwa
 ## 🖼️ Project Preview
 
 Add your own project screenshot here:
+<img width="480" height="640" alt="WhatsApp Image 2026-12-08 at 5 16 59 PM" src="https://github.com/user-attachments/assets/83746840-8c4a-4c53-a139-52496e168794" />
 
-`![AI Smart Object Detection Preview](preview.png)`
+<img width="587" height="1070" alt="WhatsApp Image 2026-12-08 at 5 16 34 PM" src="https://github.com/user-attachments/assets/ee931919-e876-475a-a4d6-2bef3fc0fda4" />
+
+<img width="587" height="638" alt="WhatsApp Image 2026-12-08 at 5 20 02 PM" src="https://github.com/user-attachments/assets/823c66a4-65eb-4cfc-817c-b86c48099dce" />
+
+
+
 
 ## 🌐 Live Demo
-
-[View AI Smart Object Detection System](ADD_YOUR_RENDER_LINK_HERE)
+https://ai-smart-object-detection1.onrender.com
 
 ## 📱 Browser Support
 
