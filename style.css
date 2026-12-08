@@ -938,3 +938,28 @@ body {
     width: 100%;
     overflow-x: hidden;
 }
+
+
+/* Camera Selection */
+
+.camera-select {
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    border: 1px solid #475569;
+    font-size: 14px;
+    cursor: pointer;
+    min-height: 44px;
+}
+
+.camera-select option {
+    background: #1e293b;
+    color: white;
+}
+
+@media (max-width: 600px) {
+    .camera-select {
+        width: 100%;
+    }
+}
