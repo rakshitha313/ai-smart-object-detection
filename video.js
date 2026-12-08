@@ -19,6 +19,7 @@ const cameraMessage = document.getElementById("cameraMessage");
 const startCameraBtn = document.getElementById("startCamera");
 const stopCameraBtn = document.getElementById("stopCamera");
 const captureBtn = document.getElementById("captureBtn");
+const cameraFacingSelect = document.getElementById("cameraFacing");
 
 let cameraAvailable = false;
 let cameraStarting = false;
@@ -28,21 +29,19 @@ let fps = 20;
 
 let detectionHistory = [];
 let latestResults = [];
+let cameraSession = 0;
 
-const constraints = {
-    audio: false,
-    video: {
-        facingMode: "environment"
-    }
-};
+// DEFAULT CAMERA
+let facingMode = "environment";
 
-// START CAMERA ONLY WHEN BUTTON IS CLICKED
+// START CAMERA
 async function camera() {
 
     if (cameraAvailable || cameraStarting) return;
 
     cameraStarting = true;
     startCameraBtn.disabled = true;
+    cameraFacingSelect.disabled = true;
 
     if (cameraMessage) {
         cameraMessage.style.display = "flex";
@@ -50,37 +49,69 @@ async function camera() {
     }
 
     try {
+
+        if (!navigator.mediaDevices?.getUserMedia) {
+            throw new Error("Camera access requires HTTPS or localhost.");
+        }
+
+        facingMode = cameraFacingSelect.value;
+
+        const constraints = {
+            audio: false,
+            video: {
+                facingMode: {
+                    ideal: facingMode
+                }
+            }
+        };
+
         const stream = await navigator.mediaDevices.getUserMedia(constraints);
 
+        // Handle camera cancellation before permission resolves
+        if (!cameraStarting) {
+            stream.getTracks().forEach(track => track.stop());
+            return;
+        }
+
         video.srcObject = stream;
+
         await video.play();
 
         cameraAvailable = true;
         cameraStarting = false;
+        cameraSession++;
 
         cameraStatus.textContent = "ON";
         cameraStatus.classList.add("active-status");
 
         startCameraBtn.disabled = true;
         stopCameraBtn.disabled = false;
+        cameraFacingSelect.disabled = false;
+
         startCameraBtn.innerHTML =
             '<i class="fa-solid fa-video"></i> Camera ON';
 
-        cameraMessage.style.display = "none";
+        if (cameraMessage) {
+            cameraMessage.style.display = "none";
+        }
 
         updateReadyState();
 
     } catch (error) {
 
         cameraStarting = false;
+        cameraAvailable = false;
+
         startCameraBtn.disabled = false;
+        stopCameraBtn.disabled = true;
+        cameraFacingSelect.disabled = false;
 
         cameraStatus.textContent = "OFF";
 
         if (cameraMessage) {
             cameraMessage.style.display = "flex";
             cameraMessage.innerHTML =
-                "<p>Camera access failed. Please allow permission and try again.</p>";
+                "<p>Camera access failed. Please check permissions and try again.</p>";
         }
 
         console.error("Camera error:", error);
@@ -89,6 +120,9 @@ async function camera() {
 
 // STOP CAMERA
 function stopCamera() {
+
+    cameraStarting = false;
+    cameraSession++;
 
     if (video.srcObject) {
         video.srcObject.getTracks().forEach(track => track.stop());
@@ -105,6 +139,7 @@ function stopCamera() {
     captureBtn.disabled = true;
     stopCameraBtn.disabled = true;
     startCameraBtn.disabled = false;
+    cameraFacingSelect.disabled = false;
 
     startCameraBtn.innerHTML =
         '<i class="fa-solid fa-video"></i> Turn Camera ON';
@@ -127,6 +162,16 @@ function stopCamera() {
     }
 }
 
+// SWITCH FRONT / BACK CAMERA
+async function switchCamera() {
+
+    if (!cameraAvailable) return;
+
+    stopCamera();
+
+    await camera();
+}
+
 // CHECK CAMERA AND MODEL STATUS
 function updateReadyState() {
 
@@ -141,7 +186,7 @@ function updateReadyState() {
     }
 }
 
-// AI DETECTION ON/OFF
+// AI DETECTION ON / OFF
 function toggleAi() {
 
     aiEnabled = aiCheckbox.checked;
@@ -151,8 +196,10 @@ function toggleAi() {
         : "Detection OFF";
 
     if (!aiEnabled) {
+
         latestResults = [];
         objectCount.textContent = "0";
+
         detectionResults.innerHTML =
             "<p>AI detection is turned OFF.</p>";
     }
@@ -181,7 +228,7 @@ function timerCallback() {
             ai();
         }
 
-        // Draw the latest detection boxes
+        // Draw detection boxes
         latestResults.forEach(item => {
 
             ctx1.strokeStyle = "#38bdf8";
@@ -233,11 +280,16 @@ function ai() {
 
     isDetecting = true;
 
+    const currentSession = cameraSession;
+
     objectDetector.detect(c1, (error, results) => {
 
         isDetecting = false;
 
-        if (!cameraAvailable) return;
+        // Ignore results from an older camera session
+        if (!cameraAvailable || currentSession !== cameraSession) {
+            return;
+        }
 
         if (error || !results) {
             console.error("Detection error:", error);
@@ -290,7 +342,6 @@ function addToHistory(results) {
 
     const lastEntry = detectionHistory[0];
 
-    // Avoid adding the same objects repeatedly
     if (lastEntry && lastEntry.labels === entry.labels) return;
 
     detectionHistory.unshift(entry);
@@ -325,12 +376,17 @@ function captureImage() {
 
 // BUTTON EVENTS
 startCameraBtn.addEventListener("click", camera);
+
 stopCameraBtn.addEventListener("click", stopCamera);
 
 captureBtn.addEventListener("click", captureImage);
 
 aiCheckbox.addEventListener("change", toggleAi);
+
 fpsSlider.addEventListener("input", changeFps);
+
+// CAMERA SWITCH EVENT
+cameraFacingSelect.addEventListener("change", switchCamera);
 
 // START APPLICATION WITHOUT STARTING CAMERA
 window.addEventListener("load", () => {
@@ -346,5 +402,6 @@ window.addEventListener("load", () => {
     stopCameraBtn.disabled = true;
     captureBtn.disabled = true;
     aiCheckbox.disabled = true;
+    cameraFacingSelect.disabled = false;
 
 });
