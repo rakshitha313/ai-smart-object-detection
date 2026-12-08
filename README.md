@@ -1,47 +1,60 @@
-# 🤖 AI Object Detection
+# 🤖 AI Smart Object Detection System
 
-## 👋 About this Project
-This is a web-based AI object detection application that runs directly in your browser. It uses your device’s camera to detect objects in real time, making it easy and accessible without requiring any installation.
+## 👋 About This Project
 
----
+AI Smart Object Detection System is a web-based application that uses JavaScript and the ml5.js COCO-SSD model to detect and identify objects in real time through a webcam.
+
+I customized the existing open-source application by improving its user interface, adding camera controls, and making the dashboard responsive for desktop and mobile devices.
+
+The application runs directly in the browser without requiring additional software installation.
 
 ## ⚙️ Features
-- ✅ Toggle switch to enable or disable AI detection  
-- ✅ Range slider to control frame rate  
-- ✅ Real-time object detection through your camera  
 
----
+- ✅ Real-time object detection using the COCO-SSD model
+- ✅ Live webcam access with ON/OFF controls
+- ✅ AI detection enable/disable option
+- ✅ Object identification with bounding boxes
+- ✅ Frame rate control using a range slider
+- ✅ Responsive user interface for desktop and mobile devices
+- ✅ Object detection statistics and results
 
-## 🖼️ Preview
-<a href="https://ibb.co/JCNgfJr"><img src="https://i.ibb.co/3kwQDZS/preview-combined.jpg" alt="preview-combined" width="100%"></a>
+## 🛠️ Technologies Used
 
----
+- HTML5
+- CSS3
+- JavaScript
+- ml5.js
+- COCO-SSD Object Detection Model
+- WebRTC / MediaDevices API
 
-## 💪 Try It
-Not convinced yet? Try it out yourself here:  
-👉 [Live Demo](https://woody.pizza/tensorflow/object-detection/)
+## 🖼️ Project Preview
 
----
+Add your own project screenshot here:
 
-## 🌐 Browser Support
-The app works on most modern browsers. Below are the tested ones:
+`![AI Smart Object Detection Preview](preview.png)`
 
-### Desktop
-| Browser           | Supported |
-|-------------------|:---------:|
-| Firefox           | ✅ |
-| Chrome            | ✅ |
-| Edge              | ✅ |
-| Internet Explorer | ❌ |
+## 🌐 Live Demo
 
-### Mobile
-| Browser  | Supported |
-|----------|:---------:|
-| Firefox  | ✅ |
-| Chrome   | ✅ |
+[View AI Smart Object Detection System](ADD_YOUR_RENDER_LINK_HERE)
 
----
+## 📱 Browser Support
 
-## ✌️ Credits
-- [Materialize](https://materializecss.com/) – for UI components  
-- [ml5.js](https://ml5js.org/) – for machine learning in the browser  
+The application is designed for modern browsers that support webcam access.
+
+- Google Chrome
+- Microsoft Edge
+- Mozilla Firefox
+
+Mobile browser support depends on device compatibility and camera permissions.
+
+## 👩‍💻 Customization
+
+This project is based on an existing open-source object detection application. I customized the interface, improved the user experience, and added responsive design and camera controls.
+
+## 🙏 Credits
+
+- [ml5.js](https://ml5js.org/) – Machine learning library for the browser
+- [COCO-SSD](https://github.com/tensorflow/tfjs-models/tree/master/coco-ssd) – Pre-trained object detection model
+- Original project contributors – Credit to the original source and its authors
+
+Please refer to the original project's license and retain any required attribution.
