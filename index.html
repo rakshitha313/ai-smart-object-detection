@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Smart Object Detection</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://unpkg.com/ml5@0.12.2/dist/ml5.min.js"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-eye"></i>
+            AI Vision
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            <span id="loadingText">Loading AI Model...</span>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <div>
+                <h1>AI Object Detection</h1>
+                <p>Real-time object detection using artificial intelligence.</p>
+            </div>
+            <span class="model-tag">COCO-SSD Model</span>
+        </section>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <i class="fa-solid fa-cube"></i>
+                <h2 id="objectCount">0</h2>
+                <p>Objects Detected</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-camera"></i>
+                <h2 id="cameraStatus">OFF</h2>
+                <p>Camera Status</p>
+            </div>
+
+            <div class="stat-card">
+                <i class="fa-solid fa-microchip"></i>
+                <h2 id="aiStatus">Loading</h2>
+                <p>AI Status</p>
+            </div>
+
+        </section>
+
+        <section class="dashboard">
+
+            <div class="camera-panel">
+
+                <div class="panel-heading">
+                    <h3><i class="fa-solid fa-video"></i> Live Detection</h3>
+                    <span class="live-label">LIVE</span>
+                </div>
+
+                <div class="camera-area">
+
+                    <video id="video" autoplay muted playsinline></video>
+                    <canvas id="c1"></canvas>
+
+                    <div id="cameraMessage">
+                        <i class="fa-solid fa-camera"></i>
+                        <p>Camera preview will appear here</p>
+                    </div>
+
+                </div>
+
+                
+<div class="camera-controls">
+
+    <button id="startCamera" class="primary-btn">
+        <i class="fa-solid fa-video"></i>
+        Turn Camera ON
+    </button>
+
+    <button id="stopCamera" class="danger-btn" disabled>
+        <i class="fa-solid fa-video-slash"></i>
+        Turn Camera OFF
+    </button>
+
+    <button id="captureBtn" class="secondary-btn" disabled>
+        <i class="fa-solid fa-camera"></i>
+        Capture
+    </button>
+
+</div>
+
+
+            </div>
+
+            <aside class="settings-panel">
+
+                <h3>Detection Settings</h3>
+
+                <div class="setting">
+                    <label>AI Detection</label>
+
+                    <label class="switch">
+                        <input type="checkbox" id="ai" disabled>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <div class="setting">
+                    <label>Detection Speed (FPS)</label>
+                    <span id="fpsValue">50</span>
+                </div>
+
+                <input type="range" id="fps" min="1" max="60" value="50">
+
+                <div class="setting">
+                    <label>Detection History</label>
+                </div>
+
+                <ul id="historyList">
+                    <li>No objects detected yet</li>
+                </ul>
+
+            </aside>
+
+        </section>
+
+        <section class="results-panel">
+            <h3>Detected Objects</h3>
+
+            <div id="detectionResults">
+                <p>Start your camera to see detection results.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>AI Smart Object Detection System | Powered by ml5.js</p>
+    </footer>
+
+    <script>
+        let modelIsLoaded = false;
+        let objectDetector;
+
+        function modelLoaded() {
+            console.log("AI model loaded successfully");
+            modelIsLoaded = true;
+
+            if (typeof updateReadyState === "function") {
+                updateReadyState();
+            }
+        }
+
+        objectDetector = ml5.objectDetector(
+            "cocossd",
+            {},
+            modelLoaded
+        );
+    </script>
+
+    <script src="video.js"></script>
+
+</body>
+</html>
